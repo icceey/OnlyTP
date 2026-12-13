@@ -18,15 +18,16 @@ explicitly changes the frozen-support policy.
 ## Current Stack
 
 - Loader/build: legacy Forge via ForgeGradle; NeoForge via
-  `net.neoforged.moddev`; Fabric via Fabric Loom
-- Default local development target: Minecraft `1.21.1`, NeoForge `21.1.265+`,
-  Fabric Loader `0.19.5+`, and the matching Fabric API
+  `net.neoforged.moddev`; Fabric via Fabric Loom (`1.17.21` for `1.21.x`,
+  `1.20.2` for `26.x`)
+- Default local development target: Minecraft `1.21.1`, NeoForge `21.1.268+`,
+  Fabric Loader `0.20.1+`, and the matching Fabric API
 - CI/release matrix: Forge for Minecraft `1.18.2`, `1.19.2`, and `1.20.1`;
   NeoForge and Fabric for Minecraft `1.21` through `1.21.11` and `26.1`
-  through `26.3`
+  through `26.4`
 - Java: 17 for legacy Forge, 21 for Minecraft 1.21.x, and 25 for Minecraft
   26.x; `.java-version` keeps the default 1.21.1 workspace on Java 21
-- Gradle wrappers: Gradle 9.2.1 for the modern root build and Gradle 8.14.4 for
+- Gradle wrappers: Gradle 9.9.4 for the modern root build and Gradle 8.14.4 for
   the isolated `legacy-forge/` build
 - Mappings: Parchment on NeoForge for Minecraft 1.21.1 by default; Fabric uses
   official Mojang mappings on obfuscated Minecraft 1.21.x. Matrix builds can
@@ -68,7 +69,8 @@ selected by `minecraft_version` in `build.gradle`:
 - `common/src/compat_1_21_9/java/` - Minecraft `1.21.9` and `1.21.10`
 - `common/src/compat_1_21_11/java/` - Minecraft `1.21.11` and newer `1.21.x`
   patches by default
-- `common/src/compat_26_1/java/` - Minecraft `26.1` and newer `26.x` releases by
+- `common/src/compat_26_1/java/` - Minecraft `26.1` through `26.3`
+- `common/src/compat_26_4/java/` - Minecraft `26.4` and newer `26.x` releases by
   default
 - `legacy-forge/src/compat_1_18_2/java/` - Forge/Minecraft `1.18.2`
 - `legacy-forge/src/compat_1_19_2/java/` - Forge/Minecraft `1.19.2`
@@ -105,11 +107,11 @@ compatibility directories. Forge imports are permitted only under
 
 ## Build And Run
 
-Use a fresh shell in the repository so jenv picks up `.java-version=21` for the
-default Minecraft 1.21.1 target. Gradle selects or downloads Java 25 when a
-Minecraft 26.x target is requested. Run the legacy wrapper with a Java 17
-environment and always pass `-p legacy-forge` when invoking it from the
-repository root.
+Use a fresh shell in the repository so jenv picks up `.java-version=21` for
+Minecraft 1.21.x targets (which use Fabric Loom `1.17.21`). Minecraft 26.x
+targets use Fabric Loom `1.20.2` and require running Gradle itself on Java 25.
+Run the legacy wrapper with a Java 17 environment and always pass
+`-p legacy-forge` when invoking it from the repository root.
 
 ```bash
 ./gradlew build
@@ -248,7 +250,7 @@ and verify the player remains mounted.
   do not add newer Minecraft versions to the legacy build without an explicit
   feature request.
 - Keep the Gradle 8.14.4/ForgeGradle build isolated under `legacy-forge/`; do
-  not include it in the Gradle 9.2.1 modern settings graph.
+  not include it in the Gradle 9.9.4 modern settings graph.
 - Keep Dependabot scoped to GitHub Actions updates unless the user asks for a
   broader ecosystem.
 - The `forge.logging.markers` run property in `build.gradle` comes from the

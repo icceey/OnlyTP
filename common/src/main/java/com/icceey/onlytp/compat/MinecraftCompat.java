@@ -1,5 +1,6 @@
 package com.icceey.onlytp.compat;
 
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -8,6 +9,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface MinecraftCompat {
+    SuggestionProvider<CommandSourceStack> onlinePlayersSuggestionProvider();
+
     boolean hasPermissionLevel(CommandSourceStack source, ServerPlayer player, int level);
 
     ServerLevel getServerLevel(Entity entity);

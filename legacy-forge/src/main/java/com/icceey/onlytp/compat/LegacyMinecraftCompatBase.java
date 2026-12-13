@@ -1,7 +1,9 @@
 package com.icceey.onlytp.compat;
 
 import com.icceey.onlytp.forge.OnlyTPForge;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.Connection;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,6 +15,16 @@ import net.minecraftforge.network.NetworkHooks;
 import java.util.Locale;
 
 public abstract class LegacyMinecraftCompatBase implements MinecraftCompat {
+    @Override
+    public SuggestionProvider<CommandSourceStack> onlinePlayersSuggestionProvider() {
+        return (context, builder) -> SharedSuggestionProvider.suggest(
+                context.getSource().getServer().getPlayerList().getPlayers().stream()
+                        .filter(player -> !player.equals(context.getSource().getEntity()))
+                        .map(ServerPlayer::getScoreboardName),
+                builder
+        );
+    }
+
     @Override
     public boolean hasPermissionLevel(CommandSourceStack source, ServerPlayer player, int level) {
         return source.hasPermission(level);
