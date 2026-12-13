@@ -1,6 +1,8 @@
 package com.icceey.onlytp.compat;
 
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,6 +17,16 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Set;
 
 public final class MinecraftCompatImpl implements MinecraftCompat {
+    @Override
+    public SuggestionProvider<CommandSourceStack> onlinePlayersSuggestionProvider() {
+        return (context, builder) -> SharedSuggestionProvider.suggest(
+                context.getSource().getServer().getPlayerList().getPlayers().stream()
+                        .filter(player -> !player.equals(context.getSource().getEntity()))
+                        .map(ServerPlayer::getScoreboardName),
+                builder
+        );
+    }
+
     @Override
     public boolean hasPermissionLevel(CommandSourceStack source, ServerPlayer player, int level) {
         if (level <= 0) {

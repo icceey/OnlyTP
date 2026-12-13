@@ -8,7 +8,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -34,15 +33,7 @@ public class TeleportCommand {
     }
 
     private static final SuggestionProvider<CommandSourceStack> ONLINE_PLAYERS_SUGGESTION =
-            (context, builder) -> {
-                // 获取所有在线玩家的名称，但排除命令执行者自己
-                return SharedSuggestionProvider.suggest(
-                        context.getSource().getServer().getPlayerList().getPlayers().stream()
-                                .filter(player -> !player.equals(context.getSource().getEntity()))
-                                .map(ServerPlayer::getScoreboardName),
-                        builder
-                );
-            };
+            COMPAT.onlinePlayersSuggestionProvider();
 
     private static int execute(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();

@@ -1,3 +1,18 @@
+buildscript {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        gradlePluginPortal()
+    }
+    dependencies {
+        // Fabric Loom 1.18+ requires Java 25 while Minecraft 26.4 requires Loom 1.19+.
+        // Keep 1.21.x on the latest Java 21-compatible Loom release so 1.21.x stays buildable on JDK 21.
+        classpath "net.fabricmc:fabric-loom:${rootProject.isMinecraft26 ? '1.20.2' : '1.17.21'}"
+    }
+}
+
 plugins {
     id 'java-library'
     id 'maven-publish'
