@@ -20,11 +20,11 @@ explicitly changes the frozen-support policy.
 - Loader/build: legacy Forge via ForgeGradle; NeoForge via
   `net.neoforged.moddev`; Fabric via Fabric Loom (`1.17.21` for `1.21.x`,
   `1.20.2` for `26.x`)
-- Default local development target: Minecraft `1.21.1`, NeoForge `21.1.268+`,
+- Default local development target: Minecraft `1.21.1`, NeoForge `21.1.269+`,
   Fabric Loader `0.20.1+`, and the matching Fabric API
 - CI/release matrix: Forge for Minecraft `1.18.2`, `1.19.2`, and `1.20.1`;
   NeoForge and Fabric for Minecraft `1.21` through `1.21.11` and `26.1`
-  through `26.4`
+  through `26.4.1`
 - Java: 17 for legacy Forge, 21 for Minecraft 1.21.x, and 25 for Minecraft
   26.x; `.java-version` keeps the default 1.21.1 workspace on Java 21
 - Gradle wrappers: Gradle 9.9.4 for the modern root build and Gradle 8.14.4 for
